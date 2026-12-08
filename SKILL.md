@@ -20,7 +20,7 @@ data/           gsc/、semrush/ 原始导出（按日期分文件夹，不修改
 opportunities/  每轮机会分析与选定动作
 ```
 
-1. 优先使用用户给出的工作区。只有域名或别名时，通过 `node scripts/resolve-workspace.mjs --site <域名或别名>` 定位当前站点。环境变量与本机指针的配置见[工作区定位](projects/index.md)。
+1. 优先使用用户给出的工作区。只有域名或别名时，在技能目录下通过 `node scripts/resolve-workspace.mjs --site <域名或别名>` 定位当前站点（内置脚本零外部依赖，需 **Node 20+**）。环境变量与本机指针的配置见[工作区定位](projects/index.md)。
 2. 读取 `project.md`；做机会或复查任务时同时读取 `changes.md`。
 3. 新站点：复制 [项目模板](assets/project-template.md)、[变更模板](assets/changes-template.md)、[记分卡模板](assets/scorecard-template.md)，在私有站点索引中登记。
 4. 标为“预留”或“上线后启用”的站点，上线前只做 [launch.md](workflows/launch.md) 的上线前检查，不开展优化。

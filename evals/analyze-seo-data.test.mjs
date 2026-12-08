@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -7,6 +7,9 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const analyzer = fileURLToPath(new URL("../scripts/analyze-seo-data.mjs", import.meta.url));
+const hasZipTools =
+  spawnSync("zip", ["-v"], { stdio: "ignore" }).status === 0 &&
+  spawnSync("unzip", ["-v"], { stdio: "ignore" }).status === 0;
 
 test("GSC keeps the main URL and its paginated URLs separate", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "seo-geo-gsc-"));
@@ -144,6 +147,10 @@ test("three low-impression states preserve missing current rows even in a compar
   assert.deepEqual(rows.map(x=>[x.status,x.impressions]),[["notReturned",null],["zero",0],["low",4],["notReturned",null]]);
 });
 test("ZIP input runs without changing or adding source CSV files", t => {
+  if (!hasZipTools) {
+    t.skip("system zip/unzip commands not available");
+    return;
+  }
   const dir=scratch(t), archive=scratch(t);
   csv(dir,"Filters.csv",["original"]);csv(archive,"Filters.csv",["archived"]);
   csv(archive,"Queries.csv",[qhead,"bags,2,100,2%,7"]);
